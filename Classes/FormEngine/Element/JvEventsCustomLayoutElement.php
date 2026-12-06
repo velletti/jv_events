@@ -32,14 +32,17 @@ class JvEventsCustomLayoutElement extends AbstractFormElement
         $settings =  $typoScript['settings'] ?? [] ;
 
         $PA = $this->data['parameterArray']  ;
-        $layoutType = ( $this->data['parameterArray']['fieldConf']['config']['parameters']['layoutType'] ?? "list." ) ;
+        $layoutType = ( $PA['fieldConf']['config']['parameters']['layoutType'] ?? "list." ) ;
         $layoutType = rtrim( $layoutType , "." ) ;
 
         $layouts = ($settings[$layoutType]['layouts'] ?? false ) ;
+
         if ( !is_array($layouts)) {
             $layouts = [ "1Allplan" => "1 - Allplan - List with Filters" ,
                "2Megra"   => "2 - Megra-  List with Filters and Link to first related File" ,
                "5Tango" => "5 - Tango - List with Filters " ,
+               "5TangoNewsletter" => "5 - Tango - Newsletter " ,
+               "5TangoNewsletterShort" => "5 - Tango - Newsletter Short " ,
             ] ;
         }
         $result['html'] =  '<select name="' . $PA['itemFormElName'] . '"';
