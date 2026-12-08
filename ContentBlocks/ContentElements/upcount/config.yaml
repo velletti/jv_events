@@ -1,0 +1,123 @@
+name: jve/upcount
+title: Upcount
+group: Events
+prefixFields: false
+fields:
+  - identifier: header
+    useExistingField: true
+  - identifier: header_link
+    useExistingField: true
+  - identifier: bodytext
+    rows: 3
+    cols: 40
+    useExistingField: true
+    enableRichtext: true
+    richtextConfiguration: jve_template
+
+  - identifier: frame_class
+    useExistingField: true
+    label: Text Color
+    default: primary
+    items:
+      - label: Primary (Call to action)
+        value: primary
+      - label: Info (blue)
+        value: info
+      - label: Secondary (gray)
+        value: secondary
+      - label: Warning (yellow)
+        value: warning
+      - label: Danger (red)
+        value: danger
+  - identifier: pi_flexform
+    useExistingField: true
+    type: FlexForm
+    fields:
+      - identifier: layout
+        label: Layout
+        type: Select
+        renderType: selectSingle
+        default: nostep
+        items:
+          - label: No step
+            value: nostep
+          - label: Step 1
+            value: step1
+          - label: Step 2
+            value: step2
+          - label: Step 3
+            value: step3
+          - label: Step 4
+            value: step4
+      - identifier: amountfrom
+        displayCond: 'FIELD:tablecount:=:amountto'
+        label: Amount from
+        type: Number
+      - identifier: amountto
+        displayCond: 'FIELD:tablecount:=:amountto'
+        label: Amount to
+        type: Number
+      - identifier: percent
+        displayCond: 'FIELD:tablecount:=:amountto'
+        label: Percent
+        type: Checkbox
+      - identifier: tablecount
+        label: Table to get row count
+        type: Select
+        renderType: selectSingle
+        onChange: reload
+        default: tx_jvevents_domain_model_event
+        items:
+          - label: Use value of field amountto
+            value: amountto
+          - label: Tango Organizer
+            value: tx_jvevents_domain_model_organizer
+          - label: Tango Events
+            value: tx_jvevents_domain_model_event
+          - label: Tango Locations
+            value: tx_jvevents_domain_model_location
+      - identifier: filterrows
+        label: Rows Filter settings
+        type: Select
+        renderType: selectSingle
+        default: start_date_in_future
+        items:
+          - label: All
+            value: all
+          - label: Only Created last 12 months
+            value: created_last_12_months
+          - label: Only Start date in future
+            value: start_date_in_future
+          - label: Only Start date in past
+            value: start_date_in_past
+      - identifier: categories
+        label: 'LLL:EXT:jv_events/Resources/Private/Language/locallang_be.xlf:plugin.filter.Categories'
+        type: Select
+        displayCond: 'FIELD:tablecount:=:tx_jvevents_domain_model_event'
+        renderType: selectMultipleSideBySide
+        maxitems: 100
+        minitems: 0
+        size: 5
+        autoSizeMax: 10
+        selectedListStyle: 'width:350px'
+        itemListStyle: 'width:350px'
+        foreign_table: tx_jvevents_domain_model_category
+        foreign_table_where: 'AND tx_jvevents_domain_model_category.type = 0 AND (tx_jvevents_domain_model_category.l10n_parent = 0 AND tx_jvevents_domain_model_category.sys_language_uid in(-1, 0, CAST(###REC_FIELD_sys_language_uid### as SIGNED))) ORDER BY tx_jvevents_domain_model_category.sorting'
+        allowNonIdValues: true
+        itemsProcFunc: 'JVelletti\JvEvents\UserFunc\Flexforms->TranslateMMvalues'
+      - identifier: tags
+        label: 'LLL:EXT:jv_events/Resources/Private/Language/locallang_be.xlf:plugin.filter.Tags'
+        type: Select
+        displayCond: 'FIELD:tablecount:=:tx_jvevents_domain_model_event'
+        renderType: selectMultipleSideBySide
+        maxitems: 100
+        minitems: 0
+        size: 5
+        autoSizeMax: 10
+        selectedListStyle: 'width:350px'
+        itemListStyle: 'width:350px'
+        foreign_table: tx_jvevents_domain_model_tag
+        foreign_table_where: 'AND tx_jvevents_domain_model_tag.type = 0 AND (tx_jvevents_domain_model_tag.l10n_parent = 0 AND tx_jvevents_domain_model_tag.sys_language_uid in(-1, 0, CAST(###REC_FIELD_sys_language_uid### as SIGNED))) ORDER BY tx_jvevents_domain_model_tag.name'
+        allowNonIdValues: true
+        itemsProcFunc: 'JVelletti\JvEvents\UserFunc\Flexforms->TranslateMMvalues'
+

@@ -2,6 +2,13 @@
 defined('TYPO3') or die();
 // EXTKEY is not set here .. see https://docs.typo3.org/typo3cms/ExtbaseFluidBook/b-ExtbaseReference/Index.html
 
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTcaSelectItemGroup(
+    'tt_content',
+    'CType',
+    'Events',
+    'Events'
+);
+
 $pluginArray = \JVelletti\JvEvents\Utility\PluginUtility::getPluginArray() ;
 
 foreach ( $pluginArray as $plugin ) {

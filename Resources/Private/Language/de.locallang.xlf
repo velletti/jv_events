@@ -2,6 +2,10 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2025-06-02T14:16:02Z">
     <body>
+      <trans-unit id="upcount.step1"><source>Step 1</source><target>Stufe 1</target></trans-unit>
+      <trans-unit id="upcount.step2"><source>Step 2</source><target>Stufe 2</target></trans-unit>
+      <trans-unit id="upcount.step3"><source>Step 3</source><target>Stufe 3</target></trans-unit>
+      <trans-unit id="upcount.step4"><source>Step 4</source><target>Stufe 4</target></trans-unit>
       <trans-unit id="error.general.entry_not_found" resname="error.general.entry_not_found">
         <source>Could not find this entry anymore</source>
         <target>Kann diesen Eintrag nicht mehr finden</target>

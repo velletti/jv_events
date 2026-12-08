@@ -11,6 +11,11 @@ services:
     autowire: true
     autoconfigure: true
 
+  JVelletti\JvEvents\EventListener\ExcludeNestedUpcounts:
+    tags:
+      - name: event.listener
+        identifier: 'jv-events/exclude-nested-upcounts'
+
 
   JVelletti\JvEvents\Command\UpdateSlugCommand:
     tags:

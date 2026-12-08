@@ -5,6 +5,10 @@
 			<generator>LFEditor</generator>
 		</header>
 		<body>
+            <trans-unit id="upcount.step1"><source>Step 1</source></trans-unit>
+            <trans-unit id="upcount.step2"><source>Step 2</source></trans-unit>
+            <trans-unit id="upcount.step3"><source>Step 3</source></trans-unit>
+            <trans-unit id="upcount.step4"><source>Step 4</source></trans-unit>
 		    <trans-unit id="error.general.entry_not_found" approved="yes">
                 <source>Could not find this entry anymore</source>
             </trans-unit>

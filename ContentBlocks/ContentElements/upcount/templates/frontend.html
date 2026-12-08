@@ -1,0 +1,79 @@
+{namespace jve=JVelletti\JvEvents\ViewHelpers}
+
+<f:asset.css identifier="content-block-css-jvelletti-upcount" href="{cb:assetPath()}/Frontend.css" />
+<f:asset.script identifier="content-block-js-jvelletti-upcount" src="{cb:assetPath()}/Frontend.js" />
+
+<div class="jve_upcount_wrap jv-upcount-{f:if(condition: data.pi_flexform.layout, then: data.pi_flexform.layout, else: 'nostep')}"
+     data-categories="{data.pi_flexform.categories}"
+     data-tags="{data.pi_flexform.tags}"
+     data-scrollto="{f:if(condition: data.header_link, then: '{f:uri.typolink(parameter: data.header_link)}')}">
+
+    <f:if condition="{data.pi_flexform.layout} && {data.pi_flexform.layout} != 'nostep'">
+        <f:then><f:render section="steps" arguments="{_all}" /></f:then>
+        <f:else><f:render section="nostep" arguments="{_all}" /></f:else>
+    </f:if>
+</div>
+
+<f:section name="nostep">
+    <f:if condition="{data.pi_flexform.tablecount} != 'amountto'">
+        <f:then>
+            <f:switch expression="{data.pi_flexform.filterrows}">
+                <f:case value="all">
+                    <f:variable name="count"><jve:countRows table="{data.pi_flexform.tablecount}" eventFlexForm="{data.rawRecord.pi_flexform}" /></f:variable>
+                </f:case>
+                <f:case value="created_last_12_months">
+                    <f:variable name="count"><jve:countRows table="{data.pi_flexform.tablecount}" eventFlexForm="{data.rawRecord.pi_flexform}" where="{crdate: {condition: 'gt', value: 'time()', isTime: '1', diffDays: '-365'}}" /></f:variable>
+                </f:case>
+                <f:case value="start_date_in_future">
+                    <f:variable name="count"><jve:countRows table="{data.pi_flexform.tablecount}" eventFlexForm="{data.rawRecord.pi_flexform}" where="{start_date: {condition: 'gt', value: 'time()', isTime: '1' }}" /></f:variable>
+                </f:case>
+                <f:case value="start_date_in_past">
+                    <f:variable name="count"><jve:countRows table="{data.pi_flexform.tablecount}" eventFlexForm="{data.rawRecord.pi_flexform}" where="{start_date: {condition: 'lt', value: 'time()', isTime: '1' }}" /></f:variable>
+                </f:case>
+            </f:switch>
+        </f:then>
+        <f:else>
+            <f:variable name="count">{data.pi_flexform.amountto}</f:variable>
+        </f:else>
+    </f:if>
+
+    <div class="jve_upcount-wrap">
+        <div class="jve_upcount-border text-{data.frame_class}">
+            <h2 class="jve_upcount_value"><span class="jve_upcount" data-value="{data.pi_flexform.amountfrom}" data-target="{count}">{count}</span><f:if condition="{data.pi_flexform.percent}"><span class="jve_upcount-percent">%</span></f:if></h2>
+            <f:if condition="{data.header}">
+                <h3 class="jve_upcount_label">
+                    <f:if condition="{data.header_link}">
+                        <f:then><f:link.typolink parameter="{data.header_link}">{data.header}</f:link.typolink></f:then>
+                        <f:else>{data.header}</f:else>
+                    </f:if>
+                </h3>
+            </f:if>
+            <div class="jve_upcount_sublabel"><f:format.html>{data.bodytext}</f:format.html></div>
+            <span class="jve_upcount_arrow" aria-hidden="true">&#8594;</span>
+        </div>
+    </div>
+</f:section>
+
+<f:section name="steps">
+    <div class="jve_upcount-wrap">
+        <div class="jve_upcount_step-label">
+            <f:switch expression="{data.pi_flexform.layout}">
+                <f:case value="step1"><f:translate key="LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:upcount.step1" /></f:case>
+                <f:case value="step2"><f:translate key="LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:upcount.step2" /></f:case>
+                <f:case value="step3"><f:translate key="LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:upcount.step3" /></f:case>
+                <f:case value="step4"><f:translate key="LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:upcount.step4" /></f:case>
+            </f:switch>
+        </div>
+        <div class="jve_upcount-border text-{data.frame_class}">
+            <f:if condition="{data.header}">
+                <h3 class="jve_upcount_label">
+                    <f:if condition="{data.header_link}">
+                        <f:then><f:link.typolink parameter="{data.header_link}">{data.header}</f:link.typolink></f:then>
+                        <f:else>{data.header}</f:else>
+                    </f:if>
+                </h3>
+            </f:if>
+            <div class="jve_upcount_sublabel"><f:format.html>{data.bodytext}</f:format.html></div>
+        </div>
+    </div>
+</f:section>

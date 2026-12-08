@@ -1,0 +1,15 @@
+name: jve/container
+title: Upcount Container
+group: Events
+fields:
+  - identifier: header
+    useExistingField: true
+  - identifier: upcounts
+    label: Upcounts
+    type: Collection
+    foreign_table: tt_content
+    foreign_field: foreign_table_parent_uid
+    minitems: 2
+    maxitems: 5
+    allowedRecordTypes:
+      - jve_upcount

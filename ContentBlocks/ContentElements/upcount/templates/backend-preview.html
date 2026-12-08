@@ -1,0 +1,30 @@
+<f:layout name="Preview" />
+
+<f:section name="Content">
+    <div>Layout: <f:if condition="{data.pi_flexform.layout}"><f:then>{data.pi_flexform.layout}</f:then><f:else>nostep</f:else></f:if></div>
+    <f:if condition="{data.pi_flexform.tablecount} == 'amountto'">
+        <f:then>
+            <div>Amount: {data.pi_flexform.amountfrom} - {data.pi_flexform.amountto}</div>
+
+        </f:then>
+        <f:else>
+            <div>Table: {data.pi_flexform.tablecount}</div>
+
+            <div>Filter: {data.pi_flexform.filterrows}</div>
+
+            <f:if condition="{data.pi_flexform.tablecount} == tx_jvevents_domain_model_event">
+                <f:then>
+                    <f:if condition="{data.pi_flexform.categories}">
+                        <div>Categories: <f:for each="{data.pi_flexform.categories}" as="category">{category.title} ({category.uid}) </f:for></div>
+                    </f:if>
+                    <f:if condition="{data.pi_flexform.tags}">
+                        <div>Tags: <f:for each="{data.pi_flexform.tags}" as="tag">{tag.name} ({tag.uid}) </f:for></div>
+                    </f:if>
+                </f:then>
+            </f:if>
+        </f:else>
+
+    </f:if>
+    <f:if condition="{data.pi_flexform.percent}"><div>Percent</div></f:if>
+    <f:format.stripTags>{data.bodytext}</f:format.stripTags>
+</f:section>

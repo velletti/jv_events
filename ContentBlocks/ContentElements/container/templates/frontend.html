@@ -1,0 +1,17 @@
+
+<f:asset.css identifier="content-block-css-jvelletti-container" href="{cb:assetPath()}/Frontend.css" />
+
+<div id="c{data.uid}" class="content-container">
+    <div class="content_2022 fluid">
+        <div class="jve_upcount-header">
+            {data.header}
+        </div>
+        <div class=" jve-upcount-container ">
+                <f:for each="{data._grids.upcounts}" as="item">
+                    <div class="jve-upcount-container__item">
+                        <f:format.raw>{item.content}</f:format.raw>
+                    </div>
+                </f:for>
+        </div>
+    </div>
+</div>
