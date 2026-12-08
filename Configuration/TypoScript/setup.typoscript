@@ -81,7 +81,11 @@ plugin.tx_jvevents_events {
 			layouts {
 				1Allplan = 1 - List with Filters
 				2Megra = 2 - List with Filters and Link to first related File
+				5Tango = 5 - Tango List with Filters
+				5TangoNewsletter = 5 - Tango List for Newsletter
+				5TangoNewsletterShort = 6 - Tango Short List for Newsletter
 			}
+
 
 			# Addional class for your list wrapper
 			additionalClass =

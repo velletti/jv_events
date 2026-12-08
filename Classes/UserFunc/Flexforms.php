@@ -37,8 +37,11 @@ class Flexforms {
           $layouts = [ "1Allplan" => "1 - Allplan - List with Filters" ,
                              "2Megra"   => "2 - Megra-  List with Filters and Link to first related File" ,
                              "5Tango" => "5 - Tango - List with Filters " ,
+                             "5TangoNewsletter" => "5 - Tango - Newsletter " ,
+                             "5TangoNewsletterShort" => "5 - Tango - Newsletter Short " ,
           ] ;
 		}
+
 		$formField = '<select name="' . $PA['itemFormElName'] . '"';
 		$formField .= ' onchange="' . htmlspecialchars(implode('', $PA['fieldChangeFunc'])) . '"';
 		$formField .= $PA['onFocus'];

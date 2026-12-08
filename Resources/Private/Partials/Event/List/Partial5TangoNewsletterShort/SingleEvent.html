@@ -2,7 +2,7 @@
 
 <div style="display: block; float: none; clear: both; margin-top: 20px">
     <b>
-        <f:link.action class="" pageUid="{settings.detailPid}" action="show" arguments="{event : event}" style="text-decoration: none; color:black !important; max-width:90%">
+        <f:link.action absolute="true" class="" pageUid="{settings.detailPid}" action="show" arguments="{event : event}" style="text-decoration: none; color:black !important; max-width:90%">
             {event.startDate -> f:format.date(format:"D d.m")}, {event.location.city} | {event.name}
         </f:link.action>
     </b>
