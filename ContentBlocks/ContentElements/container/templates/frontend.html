@@ -3,9 +3,22 @@
 
 <div id="c{data.uid}" class="content-container">
     <div class="content_2022 fluid">
-        <div class="jve_upcount-header">
-            {data.header}
-        </div>
+        <f:if condition="{data.header} && {data.header_layout} != 100">
+            <f:switch expression="{data.header_layout}">
+                <f:case value="1">
+                    <h1 class="jve_upcount-header">{data.header}</h1>
+                </f:case>
+                <f:case value="3">
+                    <h3 class="jve_upcount-header">{data.header}</h3>
+                </f:case>
+                <f:case value="4">
+                    <h4 class="jve_upcount-header">{data.header}</h4>
+                </f:case>
+                <f:defaultCase>
+                    <h2 class="jve_upcount-header">{data.header}</h2>
+                </f:defaultCase>
+            </f:switch>
+        </f:if>
         <div class=" jve-upcount-container ">
                 <f:for each="{data._grids.upcounts}" as="item">
                     <div class="jve-upcount-container__item">

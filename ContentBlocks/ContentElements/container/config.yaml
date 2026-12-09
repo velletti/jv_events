@@ -4,6 +4,22 @@ group: Events
 fields:
   - identifier: header
     useExistingField: true
+  - identifier: header_layout
+    useExistingField: true
+    type: Select
+    renderType: selectSingle
+    default: 2
+    items:
+      - label: 'LLL:EXT:allplan_sitepackage2022/Resources/Private/Language/locallang_be.xlf:tt_content.header_layout.1'
+        value: 1
+      - label: 'LLL:EXT:allplan_sitepackage2022/Resources/Private/Language/locallang_be.xlf:tt_content.header_layout.2'
+        value: 2
+      - label: 'LLL:EXT:allplan_sitepackage2022/Resources/Private/Language/locallang_be.xlf:tt_content.header_layout.3'
+        value: 3
+      - label: 'LLL:EXT:allplan_sitepackage2022/Resources/Private/Language/locallang_be.xlf:tt_content.header_layout.4'
+        value: 4
+      - label: 'LLL:EXT:allplan_sitepackage2022/Resources/Private/Language/locallang_be.xlf:tt_content.header_layout.100'
+        value: 100
   - identifier: upcounts
     label: Upcounts
     type: Collection
