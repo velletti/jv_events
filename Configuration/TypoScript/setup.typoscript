@@ -227,6 +227,8 @@ plugin.tx_jvevents_events {
 
 			# Falback id: if not event list ID is definied, go here :
 			eventList = 0
+			# Falback id: if not event list ID is definied, go here :
+			eventListAll = 0
 
 			# If extension jv Media Connector is installed, add page ID of the plugin Page with List controller
 			addMedia = 0

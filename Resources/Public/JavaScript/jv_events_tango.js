@@ -598,7 +598,7 @@ function jv_events_reloadList() {
         newQuery = newQuery.replace(/&&+/g, '&');
 
         var cHash = newQuery.hashCode() ;
-        window.location.href =  newQuery + "&cHash=" + cHash ;        
+        window.location.href =  newQuery + "&cHash=" + cHash ;
 
     }
 
