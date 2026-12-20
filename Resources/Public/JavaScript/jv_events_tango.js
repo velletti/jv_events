@@ -1,6 +1,6 @@
 /**
  * Created by velletti on 29.09.2016.
- * Last Change:
+ * Last Change: 20.1.2026
  */
 jQuery(document).ready(function() {
     if ( typeof initZoom === "undefined") {
@@ -571,7 +571,7 @@ function jv_events_reloadList() {
                 if (param.match ( /Controller|Action/)) {
                     break ;
                 }
-                if ( !param.match ( /startDate|maxDays/))
+                if ( !param.match ( /startDate|maxDays|organizer/))
                 {
                     newQuery += "&" + param ;
                 }
@@ -585,23 +585,20 @@ function jv_events_reloadList() {
         if( jQuery("#overruleFilterMaxDays").length && jQuery("#overruleFilterMaxDays").val() > 0 ) {
             let securityMaxdays = parseInt( jQuery("#overruleFilterMaxDays").data("maxdays")) ;
             if ( securityMaxdays < 1 ) {
-                securityMaxdays = 30 ;
+                securityMaxdays = 180 ;
             }
             let maxDays =  Math.min(  Math.max( jQuery("#overruleFilterMaxDays").val() , 1 ) , securityMaxdays ) ;
 
             newQuery += "&tx_jvevents_events[overruleFilter][maxDays]=" + maxDays ;
         }
         newQuery = newQuery.replace(/&&+/g, '&');
-        var cHash = newQuery.hashCode() ;
-        window.location.href =  newQuery + "&cHash=" + cHash ;        newQuery += "&tx_jvevents_events[overruleFilter][startDate]=" + jQuery("#overruleFilterStartDate").val() ;
-        if( jQuery("#overruleFilterMaxDays").length && jQuery("#overruleFilterMaxDays").val() > 0 ) {
-            let maxDays =  Math.min(  Math.max( jQuery("#overruleFilterMaxDays").val() , 1 ) , 365 ) ;
-
-            newQuery += "&tx_jvevents_events[overruleFilter][maxDays]=" + maxDays ;
+        if( jQuery("#jv_events_filter_organizer").length && jQuery("#jv_events_filter_organizer").data("orguid") > 0 ) {
+            newQuery += "&tx_jvevents_events[overruleFilter][organizer]=" + parseInt( jQuery("#jv_events_filter_organizer").data("orguid") )  ;
         }
         newQuery = newQuery.replace(/&&+/g, '&');
+
         var cHash = newQuery.hashCode() ;
-        window.location.href =  newQuery + "&cHash=" + cHash ;
+        window.location.href =  newQuery + "&cHash=" + cHash ;        
 
     }
 
@@ -784,6 +781,7 @@ function jv_events_refreshList(){
 	var fCity= jQuery("SELECT#jv_events_filter_citys") ;
 	var fCat= jQuery("SELECT#jv_events_filter_categories") ;
 	var fOrg= jQuery("SELECT#jv_events_filter_organizers") ;
+    
 	var fDist= jQuery("SELECT#jv_events_filter_distance") ;
 	var maxDist = 99999
     let minLat = 0 ;

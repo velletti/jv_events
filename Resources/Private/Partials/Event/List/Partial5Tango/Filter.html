@@ -172,8 +172,8 @@
                             <f:form.select property="citys" class="form-control" id="jv_events_filter_citys" sortByOptionLabel="true" options="{eventsFilter.citys}" prependOptionLabel="{f:translate(key:'LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:tx_jvevents_event.filter.city' , default:'by City')}" prependOptionValue="" />
                         </div>
                     </f:if>
-                    <f:if condition="{f:count(subject: eventsFilter.organizers)} > 1">
-                        <div class="form-group col-sm-6 col-12">
+                    <f:if condition="{f:count(subject: eventsFilter.organizers)} > 0">
+                        <div class="form-group col-sm-6 col-12 {f:if(condition: '{f:count(subject: eventsFilter.organizers)} == 1', then: ' d-none hidden', else: '')}">
                             <label for="jv_events_filter_organizers" class="d-none">Organizer:</label>
                             <f:form.select property="organizers" class="form-control" id="jv_events_filter_organizers" sortByOptionLabel="true" options="{eventsFilter.organizers}"   prependOptionLabel="{f:translate(key:'LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:tx_jvevents_event.filter.organizer' , default:'by Organizer')}" prependOptionValue=""/>
                         </div>
@@ -366,8 +366,8 @@
                             <f:form.select property="citys" class="form-control" id="jv_events_filter_citys" sortByOptionLabel="true" options="{eventsFilter.citys}" prependOptionLabel="{f:translate(key:'LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:tx_jvevents_event.filter.city' , default:'by City')}" prependOptionValue="" />
                         </div>
                     </f:if>
-                    <f:if condition="{f:count(subject: eventsFilter.organizers)} > 1">
-                        <div class="form-group col-sm-6 col-12">
+                    <f:if condition="{f:count(subject: eventsFilter.organizers)} > 0">
+                        <div class="form-group col-sm-6 col-12  {f:if(condition: '{f:count(subject: eventsFilter.organizers)} == 1', then: ' d-none hidden', else: '')}">
                             <label for="jv_events_filter_organizers" class="d-none">Organizer:</label>
                             <f:form.select property="organizers" class="form-control" id="jv_events_filter_organizers" sortByOptionLabel="true" options="{eventsFilter.organizers}"   prependOptionLabel="{f:translate(key:'LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:tx_jvevents_event.filter.organizer' , default:'by Organizer')}" prependOptionValue=""/>
                         </div>
@@ -589,6 +589,9 @@
                         </div>
                         <div class="input-group col-12 p-0 mb-3">
                             <f:variable name="maxDays">{settings.flexform.filter.maxDays}</f:variable>
+                            <f:if condition="{settings.filter.maxDays > maxday}">
+                                <f:variable name="maxDays">{settings.filter.maxDays}</f:variable>
+                            </f:if>
                             <f:if condition="{settings.security.filter.maxDays < maxday}">
                                 <f:variable name="maxDays">{settings.security.filter.maxDays}</f:variable>
                             </f:if>
@@ -796,11 +799,21 @@
         </f:if>
         <f:if condition="{settings.filter.hideOrganizerDropdown}">
             <f:else>
-                <f:if condition="{f:count(subject: eventsFilter.organizers)} > 1">
-                    <div class="form-group">
-                        <label for="jv_events_filter_organizers" class="hidden d-none">Organizer:</label>
-                        <f:form.select property="organizers" class="form-control" id="jv_events_filter_organizers" sortByOptionLabel="true" options="{eventsFilter.organizers}"   prependOptionLabel="{f:translate(key:'LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:tx_jvevents_event.filter.organizer' , default:'by Organizer')}" prependOptionValue=""/>
-                    </div>
+                <f:if condition="{f:count(subject: eventsFilter.organizers)} > 0">
+                    <f:if condition="{f:count(subject: eventsFilter.organizers)} > 1">
+                        <f:then>
+                            <div class="form-group ">
+                                <label for="jv_events_filter_organizers" class="hidden d-none">Organizer:</label>
+                                <f:form.select property="organizers" class="form-control" id="jv_events_filter_organizers" sortByOptionLabel="true"  options="{eventsFilter.organizers}"   prependOptionLabel="{f:translate(key:'LLL:EXT:jv_events/Resources/Private/Language/locallang.xlf:tx_jvevents_event.filter.organizer' , default:'by Organizer')}" prependOptionValue=""/>
+                            </div>
+
+                        </f:then>
+                        <f:else>
+                            <div id="jv_events_filter_organizer" data-orguid="{settings.filter.organizer}">
+                                Nur Org: {settings.filter.organizer}
+                            </div>
+                        </f:else>
+                    </f:if>
                 </f:if>
             </f:else>
         </f:if>
