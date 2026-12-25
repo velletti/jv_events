@@ -1383,9 +1383,21 @@ class AjaxController extends BaseController
                 // get number of banners from today until  $daysInFuture
                 $now = time() ;
                 $CurrentTime = $now + ( 3600 * 24 * 7) ;
+                if ( $rows &&isset($rows[0]['endtime'] )) {
+
+                    // when ends the first banner in the future ?  $CurrentTime is set to this time
+                   $CurrentTime = $rows[0]['endtime']  ;
+                   foreach ($rows as $row) {
+                       if ( $row['endtime'] < $CurrentTime ) {
+                           $CurrentTime = $row['endtime'] ;
+                       }
+                   }
+                }
+
                 $queryBuilder = $this->getQueryBuilderBanner( $connectionPool, $CurrentTime , $output['event']["categoryId"] ) ;
 
-                $queryBuilder->andWhere( $queryBuilder->expr()->gte('endtime', $queryBuilder->createNamedParameter( $now , \TYPO3\CMS\Core\Database\Connection::PARAM_INT)) );
+                $queryBuilder->andWhere(
+                    $queryBuilder->expr()->gte('endtime', $queryBuilder->createNamedParameter( $now , \TYPO3\CMS\Core\Database\Connection::PARAM_INT)) );
 
 
                 $rows = $queryBuilder

@@ -288,7 +288,8 @@
                                                                     <f:then>
                                                                         <div class="banner-allowed pt-4">
                                                                             <div class="alert alert-info">Your Banner: {output.organizer.banners.organizerCount} of max: {output.organizer.banners.organizerMax}<br>
-                                                                            All active Banner: {output.event.banners.count} / {output.organizer.banners.maxCurrent}</div>
+                                                                            All Banner: current / +planed / max: {output.event.banners.currentCount} / {output.event.banners.count} / {output.organizer.banners.maxCurrent}
+                                                                        </div>
                                                                             <h4>Create Banner-> Select Start:</h4>
                                                                             <f:render section="bannerButtons" arguments="{_all}"></f:render>
                                                                         </div>
